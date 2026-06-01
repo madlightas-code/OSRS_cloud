@@ -1,0 +1,152 @@
+/* ── Landing ──────────────────────────────────────────────────────────────── */
+.landing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1208 100%);
+}
+
+.landing-card {
+  background: #111108;
+  border: 1px solid #3a3010;
+  border-radius: 12px;
+  padding: 3rem 2.5rem;
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 40px rgba(200, 160, 20, 0.08);
+}
+
+.logo { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-bottom: 1rem; }
+.logo-icon { font-size: 2rem; }
+.logo h1   { font-size: 2rem; font-weight: 700; color: #c8a01a; letter-spacing: -.03em; }
+
+.tagline { color: #a09070; margin-bottom: 1.75rem; line-height: 1.6; }
+
+.features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: #1a1a0f;
+  border: 1px solid #2a2010;
+  border-radius: 8px;
+  padding: .7rem 1rem;
+  font-size: .875rem;
+  color: #c0b090;
+}
+
+.error-banner {
+  background: #2a0a0a;
+  border: 1px solid #5a1a1a;
+  border-radius: 8px;
+  color: #f08080;
+  padding: .75rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: .875rem;
+}
+
+.start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  width: 100%;
+  background: linear-gradient(135deg, #b8900a, #c8a01a);
+  color: #0a0800;
+  border: none;
+  border-radius: 8px;
+  padding: .9rem 2.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .2s, transform .1s;
+  margin-bottom: 1.25rem;
+}
+.start-btn:hover:not(:disabled) { opacity: .9; transform: translateY(-1px); }
+.start-btn:disabled              { opacity: .6; cursor: not-allowed; }
+
+.spinner {
+  display: inline-block;
+  width: 15px; height: 15px;
+  border: 2px solid rgba(0,0,0,.25);
+  border-top-color: #0a0800;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.disclaimer { font-size: .75rem; color: #5a5040; line-height: 1.5; }
+
+/* ── Game viewer ──────────────────────────────────────────────────────────── */
+.viewer-layout  { display: flex; flex-direction: column; height: 100vh; background: #000; }
+
+.viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .45rem 1rem;
+  background: #0f0f08;
+  border-bottom: 1px solid #2a2010;
+  flex-shrink: 0;
+  gap: 1rem;
+}
+
+.viewer-title { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: #c8a01a; }
+
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.status-connecting { background: #f0a020; animation: pulse 1.2s ease-in-out infinite; }
+.status-connected   { background: #40c040; }
+.status-disconnected,
+.status-error       { background: #e04040; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+
+.viewer-controls { display: flex; align-items: center; gap: .6rem; }
+
+.session-timer { font-size: .8rem; color: #a09070; font-variant-numeric: tabular-nums; }
+
+.ctrl-btn {
+  background: #1a1a0f;
+  border: 1px solid #3a3010;
+  color: #c0b090;
+  border-radius: 6px;
+  padding: .3rem .7rem;
+  cursor: pointer;
+  font-size: .8rem;
+  transition: background .15s;
+}
+.ctrl-btn:hover  { background: #2a2a18; }
+.stop-btn        { border-color: #5a2020; color: #e08080; }
+.stop-btn:hover  { background: #2a1010; }
+
+.game-area { flex: 1; position: relative; overflow: hidden; background: #000; }
+
+.overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+  background: rgba(0,0,0,.85);
+  z-index: 10;
+  color: #c0b090;
+}
+.overlay-spinner {
+  width: 48px; height: 48px;
+  border: 4px solid rgba(200,160,30,.2);
+  border-top-color: #c8a01a;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+.overlay-error { color: #f08080; text-align: center; max-width: 420px; line-height: 1.6; }
+
+/* noVNC mounts a <canvas> inside this div */
+.vnc-canvas         { width: 100%; height: 100%; }
+.vnc-canvas canvas  { display: block; width: 100% !important; height: 100% !important; object-fit: contain; }

@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      # Mount Docker socket so the backend can manage game containers
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      NODE_ENV: production
+      GAME_IMAGE: osrs-runelite
+      GAME_NETWORK: osrs-cloud_game-network
+      MAX_SESSION_MS: "7200000"   # 2 hours
+      PORT: "3001"
+    networks:
+      - game-network
+
+networks:
+  game-network:
+    driver: bridge
